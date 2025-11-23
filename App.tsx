@@ -1,20 +1,20 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { View, SafeAreaView, StatusBar } from 'react-native';
+import { Cart } from './src/components/Cart';
+import { Menu } from './src/components/Menu';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaView className="flex-1 bg-gray-900">
+      <StatusBar barStyle="light-content" backgroundColor="#111111" />
+      <View className="flex-1 flex-row">
+        <View className="w-[35%] border-r border-gray-700">
+          <Cart />
+        </View>
+        <View className="flex-1">
+          <Menu />
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
